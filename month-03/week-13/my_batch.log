@@ -1,0 +1,12 @@
+2026-12-01 02:11:39,007 ERROR Failed on facilities_bad_headers.csv: missing columns: ['latitude', 'longitude']
+2026-12-01 02:11:39,089 INFO Reprojected health_facilities.csv: 41 features, EPSG:4326 to EPSG:32631
+2026-12-01 02:11:39,141 INFO Reprojected ife_central_boundary_utm31.gpkg: 1 features, EPSG:32631 to EPSG:32631
+2026-12-01 02:11:39,177 INFO Reprojected ife_central_wards.gpkg: 11 features, EPSG:4326 to EPSG:32631
+2026-12-01 02:11:39,301 INFO Reprojected roads_ife_central_utm31.gpkg: 3157 features, EPSG:32631 to EPSG:32631
+2026-12-01 02:11:39,306 INFO Finished 5 files in 0.3 seconds
+2026-12-01 02:17:10,462 ERROR Failed on facilities_bad_headers.csv: missing columns: ['latitude', 'longitude']
+2026-12-01 02:17:10,462 INFO Skipping ife_central_boundary_utm31.gpkg, output already exists
+2026-12-01 02:17:10,463 INFO Skipping ife_central_wards.gpkg, output already exists
+2026-12-01 02:17:10,556 INFO Reprojected my_facilities.gpkg: 48 features, EPSG:32631 to EPSG:32631
+2026-12-01 02:17:10,556 INFO Skipping roads_ife_central_utm31.gpkg, output already exists
+2026-12-01 02:17:10,561 INFO Finished 5 files in 0.1 seconds
