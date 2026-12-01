@@ -27,3 +27,4 @@ the buffer,supported by a final map layout.
 - Week 10: GeoPandas. Loaded, checked, joined and mapped my wards layer in code.
 - Week 11: Reprojection to the right UTM zone, counted points within each polygon, and performed nearest-distance analysis.
 - Week 12: Raster data inspection, NDVI computation and mean summarised per ward polygon.
+- Week 13: Batch processing. my_batch.py counts health facilities per ward for every LGA file in a folder and logs each run.
