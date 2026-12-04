@@ -146,11 +146,6 @@
 - Use: the pipeline sums it inside each ward to make the population table, and inside the area beyond 2 km for pop_beyond_2km
 - Replaces: population_clipped.tif (clipped to the LGA boundary), which undercounted the four wards that extend past it: total 167,271 against 208,404
 
-### ife_central_population.csv
-- File: data/processed/ife_central_population.csv
-- Made by: month-03/week-14/make_population_table.py, from population_wards.tif
-- Content: ward name and population for the 11 wards (total 208,404)
-- Status: first version of the population table. The pipeline no longer reads it, because population_table() in ward_tools.py now builds the same table at the start of each run
 
 
 ### Pipeline outputs (month-03/week-14/outputs/)
