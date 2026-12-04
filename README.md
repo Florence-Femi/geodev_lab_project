@@ -32,7 +32,7 @@ the buffer,supported by a final map layout.
 
 
    ### Month 3 reflection
-- I now have an idea of how a pipeline, a pipeline is a script that contains multiple functions that work together to perform a task.
+- I now have an idea of how a pipeline works, a pipeline is a script that contains multiple functions that work together to perform a task.
 - Nothing from this month is fuzzy.
 - My pipeline shows that 5 health facilities are outside the ward boundary(The ward boundary did not cover the whole LGA), which i talked about in month-03/week-11/README.md.
 - It also showed that across the 11 wards, 21,118 of 208,404 people (10.1%) live beyond 2 km of a  health facility.
