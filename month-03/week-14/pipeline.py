@@ -13,12 +13,12 @@ import pandas as pd
 import ward_tools as wt
 
 # ---------- settings: the only part you edit for your own project ----------
-WARDS = Path("data/processed/wards.gpkg")
-WARDS_LAYER = "wards"
-FACILITIES_CSV = Path("data/raw/health_facilities.csv")
-POPULATION_CSV = Path("data/raw/ward_population.csv")
-DEM = Path("data/raw/dem.tif")
-NDVI = Path("data/processed/ndvi.tif")
+WARDS = Path("data/processed/ife_central_wards.gpkg")
+WARDS_LAYER = None
+FACILITIES = Path("data/processed/my_facilities.gpkg")
+POPULATION_RASTER = Path("data/raw/population_wards.tif")
+DEM = Path("data/raw/srtm_ife.tif")
+NDVI = Path("data/processed/ndvi_20250110.tif")
 WORKING_CRS = "EPSG:32631"
 REACH_M = 2000
 OUT_DIR = Path("month-03/week-14/outputs")
@@ -40,8 +40,8 @@ log = logging.getLogger("pipeline")
 def load():
     """Read every input and report how many rows each one has."""
     wards = wt.load_layer(WARDS, WARDS_LAYER)
-    facilities = wt.load_points_from_csv(FACILITIES_CSV)
-    population = pd.read_csv(POPULATION_CSV)
+    facilities = wt.load_layer(FACILITIES)[["geometry"]]
+    population = wt.population_table(wards, POPULATION_RASTER, "ward")
     log.info("Loaded %d wards, %d facilities, %d population rows",
              len(wards), len(facilities), len(population))
     return wards, facilities, population
@@ -55,21 +55,25 @@ def prepare(wards, facilities):
     return wards, facilities
 
 
+    
 def analyse(wards, facilities, population):
     """Add one indicator column at a time, then join the population table."""
     wards["area_km2"] = (wards.area / 1_000_000).round(2)
-    wards = wt.count_points(wards, facilities, "ward_name", "facilities")
+    wards = wt.count_points(wards, facilities, "ward", "facilities")
     wards = wt.nearest_distance_km(wards, facilities, "nearest_km")
     wards = wt.percent_beyond(wards, facilities, REACH_M, "pct_beyond_2km")
     wards = wt.zonal_mean(wards, DEM, "mean_elev_m", decimals=1)
     wards = wt.zonal_mean(wards, NDVI, "mean_ndvi", decimals=3)
+    wards = wt.population_beyond(
+        wards, facilities, REACH_M, POPULATION_RASTER, "pop_beyond_2km"
+    )
 
-    wards["join_key"] = wards["ward_name"].apply(wt.clean_name)
+    wards["join_key"] = wards["ward"].apply(wt.clean_name)
     population["join_key"] = population["ward"].apply(wt.clean_name)
     wards = wards.merge(
-        population[["join_key", "population_2024"]], on="join_key", how="left"
+        population[["join_key", "population"]], on="join_key", how="left"
     )
-    matched = wards["population_2024"].notna().sum()
+    matched = wards["population"].notna().sum()
     if matched < len(wards):
         log.warning("Population matched only %d of %d wards",
                     matched, len(wards))
@@ -93,6 +97,11 @@ def check(wards, facilities):
     else:
         log.info("Check passed: every percentage is between 0 and 100")
 
+    if (wards["pop_beyond_2km"] > wards["population"]).any():
+        log.warning("Some wards have more people beyond 2 km than in total")
+    else:    
+        log.info("Check passed: people beyond 2 km never exceed ward population")
+
 
 def export(wards, facilities):
     """Write the dataset, a table and a map into the outputs folder."""
@@ -107,7 +116,7 @@ def export(wards, facilities):
     facilities.plot(ax=ax, color="#0B1F33", markersize=10)
     ax.set_title("Health facility reach by ward")
     ax.set_axis_off()
-    fig.savefig(OUT_DIR / "facility_reach_map.png", dpi=150,
+    fig.savefig(OUT_DIR / "Health facility reach by ward, Ife Central", dpi=150,
                 bbox_inches="tight")
     log.info("Wrote outputs to %s", OUT_DIR)
 

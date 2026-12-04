@@ -1,13 +1,12 @@
-ward_name,lga_name,state,area_km2,facilities,nearest_km,pct_beyond_2km,mean_elev_m,mean_ndvi,population_2024
-Agodi,Ibadan North,Oyo,4.88,5,0.43,0.0,272.8,0.397,31200
-Bodija,Ibadan North,Oyo,4.88,7,0.3,0.0,220.1,0.62,45500
-Sabo,Ibadan North,Oyo,4.88,9,0.24,0.0,273.9,0.371,28800
-Mokola,Ibadan North,Oyo,4.88,5,0.41,0.0,254.4,0.457,39100
-Oke-Aremo,Ibadan North,Oyo,4.88,8,0.35,0.0,201.6,0.66,22400
-Yemetu,Ibadan North,Oyo,4.88,5,0.12,0.0,255.4,0.434,26700
-Inalende,Ibadan North,Oyo,4.88,2,0.47,0.0,235.9,0.651,19800
-Oke-Are,Ibadan North,Oyo,4.88,0,1.68,29.8,183.0,0.795,24300
-Basorun,Ibadan North,Oyo,4.88,0,1.66,37.9,236.8,0.634,35600
-Ashi,Ibadan North,Oyo,4.88,0,2.67,85.3,217.5,0.309,18900
-Samonda,Ibadan North,Oyo,4.88,0,3.53,100.0,164.5,0.554,41200
-Agbowo,Ibadan North,Oyo,4.88,0,3.87,100.0,218.4,0.279,52300
+country,iso3,state,statecode,lga,lga_alt_names,ward,ward_alt_names,ward_v1_grid3,ward_in_grid3_ward_list,multipart_count,source,date,area_sqkm,area_km2,facilities,nearest_km,pct_beyond_2km,mean_elev_m,mean_ndvi,pop_beyond_2km,population
+Nigeria,NGA,Osun,OS,Ife Central,,Akarabata,,,1.0,1.0,CIESIN,2026-10-16,2.5183280650639404,2.52,1,0.6,0.0,255.9,0.279,0,14779
+Nigeria,NGA,Osun,OS,Ife Central,,Ilare I,Ilare 1 I,,1.0,1.0,CIESIN,2026-10-16,3.7048667940753903,3.7,7,0.1,0.0,262.5,0.309,0,25406
+Nigeria,NGA,Osun,OS,Ife Central,,Ilare II,Ilare 11,,1.0,1.0,CIESIN,2026-10-16,0.9229097615248625,0.92,3,0.16,0.0,267.7,0.27,0,8786
+Nigeria,NGA,Osun,OS,Ife Central,,Ilare III,Ilare 111,,1.0,1.0,CIESIN,2026-10-16,0.24259784312549912,0.24,4,0.01,0.0,289.3,0.194,0,4408
+Nigeria,NGA,Osun,OS,Ife Central,,Ilare IV,,,1.0,1.0,CIESIN,2026-10-16,0.45787363408611265,0.46,2,0.22,0.0,275.7,0.196,0,8373
+Nigeria,NGA,Osun,OS,Ife Central,,Iremo I,,,1.0,1.0,CIESIN,2026-10-16,55.529442918324065,55.52,4,1.11,42.1,264.6,0.444,21039,67748
+Nigeria,NGA,Osun,OS,Ife Central,,Iremo II,"Iremo 11, Iremo 2 ( Eleyele ), Iremo 2/Iremo 2 Eleyele",Iremo 2/Iremo 2 Eleyele,1.0,1.0,CIESIN,2026-10-16,4.271188514912344,4.27,3,0.56,0.0,259.3,0.323,0,17713
+Nigeria,NGA,Osun,OS,Ife Central,,Iremo III,Iremo 111,,1.0,1.0,CIESIN,2026-10-16,0.4175787298640536,0.42,1,0.14,0.0,276.4,0.182,0,7997
+Nigeria,NGA,Osun,OS,Ife Central,,Iremo IV,,,1.0,1.0,CIESIN,2026-10-16,0.09235953678338304,0.09,1,0.2,0.0,284.0,0.205,0,1681
+Nigeria,NGA,Osun,OS,Ife Central,,Iremo V,,,1.0,1.0,CIESIN,2026-10-16,0.7611475964905859,0.76,2,0.3,0.0,277.8,0.227,0,12348
+Nigeria,NGA,Osun,OS,Ife Central,,Mooreojaja,"Moreojaja, Moore Ojaja, More Ojaja, Moore/Jaja",Moreojaja,1.0,1.0,CIESIN,2026-10-16,14.600752493562503,14.6,15,1.0,12.0,265.8,0.387,79,39165

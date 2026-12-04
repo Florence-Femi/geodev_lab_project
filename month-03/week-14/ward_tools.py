@@ -84,3 +84,44 @@ def zonal_mean(polygons, raster_path, out_col, decimals=2):
 def clean_name(name):
     """Make a place name comparable: no outer spaces, capitals, no hyphens."""
     return str(name).strip().upper().replace("-", " ")
+
+
+def population_beyond(polygons, points, distance_m, raster_path, out_col):
+    """Add the number of people living farther than distance_m from any point."""
+    reach = points[["geometry"]].copy()
+    reach["geometry"] = reach.buffer(distance_m)
+    reach_shape = reach.dissolve().geometry.iloc[0]
+    outside = gpd.GeoSeries(
+        polygons.geometry.difference(reach_shape), crs=polygons.crs
+    )
+    totals = []
+    with rasterio.open(raster_path) as src:
+        for geom in outside.to_crs(src.crs):
+            if geom.is_empty:
+                totals.append(0.0)
+                continue
+            try:
+                cells, _ = mask(src, [geom], crop=True, filled=False)
+            except ValueError:  # shape does not overlap the raster
+                totals.append(0.0)
+                continue
+            totals.append(float(cells.sum()) if cells.count() > 0 else 0.0)
+    polygons[out_col] = np.round(totals).astype(int)
+    return polygons
+
+
+def population_table(polygons, raster_path, id_col, out_col="population"):
+    """Return a table with the people living inside each polygon, summed from a raster."""
+    with rasterio.open(raster_path) as src:
+        shapes = polygons.to_crs(src.crs).geometry
+        totals = []
+        for geom in shapes:
+            try:
+                cells, _ = mask(src, [geom], crop=True, filled=False)
+            except ValueError:  # polygon does not overlap the raster
+                totals.append(np.nan)
+                continue
+            totals.append(float(cells.sum()) if cells.count() > 0 else np.nan)
+    table = pd.DataFrame({id_col: polygons[id_col].values})
+    table[out_col] = pd.Series(np.round(totals)).astype("Int64")
+    return table
