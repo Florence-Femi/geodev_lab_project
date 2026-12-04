@@ -129,3 +129,32 @@
 - data/processed/ndvi_20250110.tif: NDVI from SR_B4 and SR_B5 (pixels with reflectance outside 0 to 1 masked; values between -0.12 and 0.9999)
 - month-03/week-12/zonal_ndvi.csv: mean NDVI per ward, using data/processed/my_ward_counts.gpkg as the zones
 - month-03/week-12/my_map.png: NDVI map with ward boundaries
+
+
+## Week 14: data used and created.
+
+### Nigeria population grid
+- File: data/raw/NGA_population_v3_0_gridded/NGA_population_v3_0_gridded.tif (about 50 MB, not committed)
+- Source: GRID3 Nigeria population v3.0 gridded, downloaded 4 Sept 2026 (kept as a zip, then unzipped)
+- Content: gridded population counts for the whole of Nigeria
+- Use: input to clip_population.py only
+
+### population_wards.tif
+- File: data/raw/population_wards.tif (not committed)
+- Made by: month-03/week-14/clip_population.py, which clips the Nigeria grid to the extent of the 11 wards plus a 0.02 degree margin
+- CRS: EPSG:4326, not resampled
+- Use: the pipeline sums it inside each ward to make the population table, and inside the area beyond 2 km for pop_beyond_2km
+- Replaces: population_clipped.tif (clipped to the LGA boundary), which undercounted the four wards that extend past it: total 167,271 against 208,404
+
+### ife_central_population.csv
+- File: data/processed/ife_central_population.csv
+- Made by: month-03/week-14/make_population_table.py, from population_wards.tif
+- Content: ward name and population for the 11 wards (total 208,404)
+- Status: first version of the population table. The pipeline no longer reads it, because population_table() in ward_tools.py now builds the same table at the start of each run
+
+
+### Pipeline outputs (month-03/week-14/outputs/)
+- ward_indicators.gpkg: the 11 wards with all indicator columns, for GIS
+- ward_indicators.csv: the same table without geometry
+- facility_reach_map.png: map of the share of each ward beyond 2 km, with the facilities
+- pipeline.log: log of the latest run, including the warning that 5 facilities lie outside every ward
